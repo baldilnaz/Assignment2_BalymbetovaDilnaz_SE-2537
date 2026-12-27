@@ -64,6 +64,7 @@ async function writeAll(songs) {
 async function findAll(artist) {
   const songs = await readAll();
   if (artist === undefined) return songs;
+  if (typeof artist !== 'string') return [];
   return songs.filter(song => song.artist.toLowerCase() === artist.toLowerCase());
 }
 
