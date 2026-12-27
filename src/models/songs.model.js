@@ -1,3 +1,8 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const dataFile = path.join(__dirname, '../../data/songs.json');
+
 const ALLOWED_FIELDS = ['title', 'artist', 'genre', 'durationSec'];
 
 function validateSong(input, { partial = false } = {}) {
@@ -47,11 +52,6 @@ function pickSongFields(input) {
   return result;
 }
 
-
-const fs = require('node:fs/promises');
-const path = require('node:path');
-const { randomUUID } = require('node:crypto');
-const dataFile = path.join(__dirname, '../../data/songs.json');
 
 async function readAll() {
   return JSON.parse(await fs.readFile(dataFile, 'utf8'));
