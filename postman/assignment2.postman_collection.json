@@ -1,0 +1,426 @@
+{
+  "info": {
+    "name": "Assignment 2 \u2014 Songs API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "songId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List songs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter by artist",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs?artist=Billie%20Eilish"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);",
+              "pm.test(\"Artist filter\", () => pm.expect(pm.response.json().data.every(s => s.artist.toLowerCase() === \"billie eilish\")).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get song",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs/a1111111-1111-4111-8111-111111111111"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create song",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"New Song\",\n  \"artist\": \"Artist\",\n  \"genre\": \"Pop\",\n  \"durationSec\": 180\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);",
+              "pm.collectionVariables.set(\"songId\", pm.response.json().data.id); pm.test(\"Location\", () => pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/songs/\" + pm.collectionVariables.get(\"songId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replace song",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs/{{songId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Song\",\n  \"artist\": \"Artist\",\n  \"genre\": \"Pop\",\n  \"durationSec\": 180\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch song",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs/{{songId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"genre\": \"Rock\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete song",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs/{{songId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);",
+              "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation error",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"durationSec\": -1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs/00000000-0000-4000-8000-000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsupported method",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);",
+              "pm.test(\"Allow header\", () => pm.expect(pm.response.headers.get(\"Allow\")).to.eql(\"GET, POST\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown path",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/unknown"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation before lookup",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/songs/00000000-0000-4000-8000-000000000000",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsupported method on record",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/songs/00000000-0000-4000-8000-000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsupported method on root",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"Request ID exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

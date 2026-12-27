@@ -1,0 +1,7 @@
+[
+  {"id":"a1111111-1111-4111-8111-111111111111","title":"Blinding Lights","artist":"The Weeknd","genre":"Synth-pop","durationSec":200,"createdAt":"2026-12-01T10:00:00.000Z","updatedAt":"2026-12-01T10:00:00.000Z"},
+  {"id":"a2222222-2222-4222-8222-222222222222","title":"bad guy","artist":"Billie Eilish","genre":"Pop","durationSec":194,"createdAt":"2026-12-02T10:00:00.000Z","updatedAt":"2026-12-02T10:00:00.000Z"},
+  {"id":"a3333333-3333-4333-8333-333333333333","title":"Numb","artist":"Linkin Park","genre":"Alternative rock","durationSec":185,"createdAt":"2026-12-03T10:00:00.000Z","updatedAt":"2026-12-03T10:00:00.000Z"},
+  {"id":"a4444444-4444-4444-8444-444444444444","title":"Levitating","artist":"Dua Lipa","genre":"Disco-pop","durationSec":203,"createdAt":"2026-12-04T10:00:00.000Z","updatedAt":"2026-12-04T10:00:00.000Z"},
+  {"id":"a5555555-5555-4555-8555-555555555555","title":"505","artist":"Arctic Monkeys","genre":"Indie rock","durationSec":253,"createdAt":"2026-12-05T10:00:00.000Z","updatedAt":"2026-12-05T10:00:00.000Z"}
+]
