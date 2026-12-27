@@ -12,6 +12,11 @@ Requires Node.js 22 or newer and npm.
 npm install
 npm start
 ```
+For Windows PowerShell, if npm scripts are blocked:
+
+npm.cmd install
+npm.cmd start
+
 Development mode: `npm run dev`. The default port is 3000; set `PORT` to override it.
 
 ## Endpoints
