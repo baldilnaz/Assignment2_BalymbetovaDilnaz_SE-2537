@@ -50,4 +50,4 @@ Each request passes through request ID, logger and JSON parsing middleware befor
 Import `postman/assignment2.postman_collection.json`. Run the requests in order: the create request saves the new song ID for update and delete requests. The original five sample songs are not modified by the collection.
 
 ## AI usage statement
-AI was used to analyze the assignment requirements, migrate the Assignment 1 code to Express and MVC.
+AI was used to analyze the assignment requirements, migrate the Assignment 1 code to Express and MVC and assist with code review and debugging.
